@@ -45,7 +45,7 @@ export default function Lesson({ id, picture, title, point, mark, children }: { 
             {title}
             {mark}
           </h3>
-          <span className="mt-1 block max-w-xl text-[13px] leading-snug text-gray-600 sm:mt-1.5 sm:text-base sm:leading-relaxed">{point}</span>
+          <span className="mt-1 block max-w-2xl text-[13px] leading-snug text-gray-600 sm:mt-1.5 sm:text-base sm:leading-relaxed">{point}</span>
         </span>
         <ChevronDown aria-hidden className="h-4 w-4 shrink-0 text-gray-500 transition-transform group-open/lesson:rotate-180 motion-reduce:transition-none sm:h-5 sm:w-5" />
       </summary>

@@ -63,7 +63,7 @@ function TierPreview() {
     <div aria-hidden className={cn(panel, "divide-y !py-1 sm:!py-2")}>
       {rows.map(({ tier, champions }) => (
         <div key={tier} className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-center gap-3 py-4 sm:grid-cols-[4rem_minmax(0,1fr)] sm:py-5">
-          <TierLetter tier={tier} className="pb-0.5 text-2xl sm:text-3xl" />
+          <TierLetter tier={tier} className="justify-self-start text-2xl sm:text-3xl" />
           <ul className="grid grid-cols-5 gap-2 sm:gap-4">
             {champions.map((c) => (
               <li key={c.id} className="min-w-0 text-center">

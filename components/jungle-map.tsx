@@ -329,7 +329,8 @@ export default function JungleMap({ champion, route, look }: { champion?: { id: 
 
             <g data-scuttle data-state="next" className="rift-stop rift-stand" style={{ transformOrigin: `${end[0]}px ${end[1]}px` }}>
               <rect x={end[0] - 14} y={end[1] - 14} width="28" height="28" rx="5" />
-              <text x={end[0]} y={end[1] - 46} textAnchor="middle" className="rift-label">
+              {/* Clear of the champion's portrait, which stops here and stands taller on the board. */}
+              <text x={end[0]} y={end[1] - (look === "board" ? 68 : 50)} textAnchor="middle" className="rift-label">
                 Scuttle
               </text>
             </g>

@@ -112,7 +112,7 @@ export default function Ask({ data, suggestions }: Props) {
             <h1 className="page-title">
               <Gold>Ask</Gold> Camp Notes
             </h1>
-            <p className="mt-3 max-w-xl leading-relaxed text-gray-600">
+            <p className="mt-3 max-w-xl leading-relaxed text-gray-600 sm:mt-4">
               Champions, builds, clears and macro, answered from the tier list, guides and fundamentals on this site.
             </p>
           </header>

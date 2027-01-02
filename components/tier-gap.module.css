@@ -1,0 +1,18 @@
+/* The line between two tiers is drawn from the pros' side as it scrolls in. Browsers without scroll-driven animation just show it. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .line {
+      animation: draw ease-out both;
+      animation-timeline: view();
+      animation-range: cover 8% cover 34%;
+    }
+  }
+}
+@keyframes draw {
+  from {
+    clip-path: inset(-10% 100% -10% -10%);
+  }
+  to {
+    clip-path: inset(-10% -10% -10% -10%);
+  }
+}

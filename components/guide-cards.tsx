@@ -211,7 +211,7 @@ function FramedCard({ guide }: { guide: Guide }) {
         <Image src="/frames/master.png" alt="" fill sizes="290px" className="pointer-events-none select-none" />
         <span className="absolute inset-x-[10%] bottom-[6.5%] flex flex-col sm:bottom-[7.5%]">
           <ClassTag archetype={archetypeOf(c.id)} height={18} className="dark mb-2 self-start max-lg:hidden" />
-          <span className="whitespace-nowrap font-display text-xs font-semibold leading-tight tracking-tight sm:text-xl sm:leading-tight lg:text-2xl lg:leading-tight">{c.name}</span>
+          <span className="whitespace-nowrap font-display text-xs font-semibold leading-tight tracking-tight sm:text-xl sm:leading-tight">{c.name}</span>
           {/* Keeps its line without mastery, so the names stand level. */}
           <span className="mt-0.5 h-5 text-sm tabular-nums text-white/75 max-sm:hidden">{mastery && `${mastery} mastery`}</span>
         </span>
@@ -231,18 +231,21 @@ export function PhoneMains() {
   )
 }
 
-/** The guides on the homepage: the mains in their frames, then the rest of the pool and the way to all of them. */
+/**
+ * The guides on the homepage: the mains in their frames, then the rest of the pool and the way to all of them. On a PC they share
+ * one row, with the pool stacked beside the mains at the same height, so the whole section fits on a screen.
+ */
 export function HomeGuides() {
   const all = [...mainGuides, ...moreGuides].map((g) => g.championId)
-  const tile = "group relative flex h-16 items-end overflow-hidden rounded-lg p-2 text-[13px] font-semibold leading-tight sm:h-24 sm:p-3 sm:text-sm"
+  const tile = "group relative flex h-16 items-end overflow-hidden rounded-lg p-2 text-[13px] font-semibold leading-tight sm:h-24 sm:p-3 sm:text-sm lg:h-full"
   return (
-    <>
-      <ul className="grid grid-cols-4 gap-1.5 sm:gap-3 lg:gap-5">
+    <div className="lg:grid lg:grid-cols-[minmax(0,3fr)_minmax(0,1fr)] lg:gap-5">
+      <ul className="grid grid-cols-4 gap-1.5 sm:gap-3 lg:gap-4">
         {mainGuides.map((g) => (
           <FramedCard key={g.championId} guide={g} />
         ))}
       </ul>
-      <ul className="mt-1.5 grid grid-cols-3 gap-1.5 sm:mt-4 sm:gap-3 lg:mt-6 lg:grid-cols-6">
+      <ul className="mt-1.5 grid grid-cols-3 gap-1.5 sm:mt-4 sm:gap-3 lg:my-1.5 lg:grid-cols-2 lg:grid-rows-3">
         {moreGuides.map((g) => (
           <li key={g.championId}>
             <Link href={`/guides/${championSlug(g.championId)}`} className={cn(tile, "bg-[#0b100d] text-white")}>
@@ -271,7 +274,7 @@ export function HomeGuides() {
           </Link>
         </li>
       </ul>
-    </>
+    </div>
   )
 }
 

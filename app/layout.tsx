@@ -110,7 +110,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <Navbar ask={ASK_IS_OPEN} />
           <PhoneTabs />
-          <main className="mx-auto min-h-[80vh] max-w-5xl px-[var(--side)] pb-12 pt-20 sm:pb-24 sm:pt-32">{children}</main>
+          <main className="mx-auto min-h-[80vh] max-w-[76rem] px-[var(--side)] pb-12 pt-20 sm:pb-24 sm:pt-32">{children}</main>
           <footer className="border-t bg-paper max-md:pb-[calc(var(--tabs)+env(safe-area-inset-bottom))]">
             <div className="wide py-10 max-md:hidden">
               <div className="flex justify-between gap-8">

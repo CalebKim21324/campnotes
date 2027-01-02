@@ -49,7 +49,7 @@ export default function FundamentalsPage() {
           <h1 className="page-title">
             Jungle <Gold>fundamentals</Gold>
           </h1>
-          <p className="mt-2 max-w-xl text-base leading-relaxed text-gray-600 sm:mt-3">
+          <p className="mt-2 max-w-xl text-base leading-relaxed text-gray-600 sm:mt-4">
             What to get right every game, whichever champion you play. Open the ones you want to read up on.
           </p>
         </header>

@@ -9,7 +9,7 @@ function Section({ title, intro, children }: { title: string; intro: string; chi
   return (
     <section>
       <h2 className="text-xl sm:text-2xl">{title}</h2>
-      <p className="mt-2.5 max-w-xl text-gray-500">{intro}</p>
+      <p className="mt-2.5 max-w-2xl text-gray-500">{intro}</p>
       {children && <div className="mt-6 sm:mt-8">{children}</div>}
     </section>
   )

@@ -1,7 +1,10 @@
+import { useId } from "react"
 import Link from "next/link"
 
 import { SplashArt } from "@/components/motion"
-import type { Tier } from "@/lib/tiers"
+import css from "@/components/tier-gap.module.css"
+import TierLetter, { TIER_COLORS } from "@/components/tier-letter"
+import { TIERS, type Tier } from "@/lib/tiers"
 import { cn } from "@/lib/utils"
 
 export interface Gap {
@@ -16,43 +19,73 @@ export interface Gap {
   wins: number
 }
 
-/** One side's verdict: its tier, and the number behind it. Whoever rates them higher has the filled tile. */
-function Verdict({ who, tier, why, look }: { who: string; tier: Tier; why: string; look: string }) {
+/** How far down a strip each tier sits, in %: S near the top, D near the bottom. */
+const level = (tier: Tier) => 20 + (TIERS.indexOf(tier) * 60) / (TIERS.length - 1)
+
+/** From the pros' tier to solo queue's: the line falls when solo queue rates them lower and climbs when it rates them higher. */
+function Slope({ from, to }: { from: Tier; to: Tier }) {
+  const id = useId()
+  const [a, b] = [level(from), level(to)]
+  const line = `M0 ${a}C46 ${a} 54 ${b} 100 ${b}`
   return (
-    <span className="flex items-center gap-2 max-[350px]:gap-1.5 sm:w-[7.5rem] sm:gap-2.5 lg:max-xl:w-auto">
-      <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-md font-display text-base font-semibold sm:h-9 sm:w-9", look)}>{tier}</span>
-      <span className="whitespace-nowrap text-xs leading-tight text-gray-600 dark:text-white/75">
-        <span className="block sm:text-sm sm:font-medium sm:text-gray-900 dark:sm:text-white">{who}</span>
-        <span className="mt-0.5 hidden sm:block lg:max-xl:hidden">{why}</span>
+    <span className="relative h-full w-24 shrink-0 xl:w-28">
+      <span className="absolute inset-x-7 inset-y-0">
+        <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible">
+          <defs>
+            {/* In the strip's own units: a box around the line would have no height if both tiers were the same. */}
+            <linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0">
+              <stop offset="0" className={TIER_COLORS[from]} stopColor="var(--t2)" />
+              <stop offset="1" className={TIER_COLORS[to]} stopColor="var(--t2)" />
+            </linearGradient>
+          </defs>
+          {TIERS.map((t) => (
+            <path key={t} d={`M0 ${level(t)}H100`} vectorEffect="non-scaling-stroke" strokeDasharray="1 5" strokeLinecap="round" className="stroke-gray-300 dark:stroke-white/15" />
+          ))}
+          <path d={line} fill="none" stroke={`url(#${id})`} strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" className={css.line} />
+        </svg>
       </span>
+      {[
+        { tier: from, side: "left-0" },
+        { tier: to, side: "right-0" },
+      ].map(({ tier, side }) => (
+        <span key={side} className={cn("absolute flex w-5 -translate-y-1/2 justify-center", side)} style={{ top: `${level(tier)}%` }}>
+          <TierLetter tier={tier} className="text-2xl leading-none" />
+        </span>
+      ))}
     </span>
   )
 }
 
-/** Champions one side rates higher, each a strip of its art with both verdicts next to it. */
-export default function TierGap({ title, gaps, pro }: { title: string; gaps: Gap[]; pro?: boolean }) {
+/** Who rates them, and the number behind it. */
+function Side({ who, why, className }: { who: string; why: string; className?: string }) {
+  return (
+    <span className={cn("shrink-0 whitespace-nowrap text-sm font-medium leading-tight text-gray-900 dark:text-white", className)}>
+      {who}
+      <span className="mt-0.5 block text-xs font-normal text-gray-600 dark:text-white/75 lg:max-xl:hidden">{why}</span>
+    </span>
+  )
+}
+
+/** Champions one side rates higher, each a strip of its art with the drop or climb between the two tiers. */
+export default function TierGap({ title, gaps }: { title: string; gaps: Gap[] }) {
   return (
     <div>
-      <h3 className="flex items-center gap-2.5 text-base sm:text-lg">
-        <span aria-hidden className={cn("h-3 w-3 rounded-[3px]", pro ? "bg-[#F2C14E]" : "bg-gray-900")} />
-        {title}
-      </h3>
-      <ul className="mt-3.5 space-y-2.5 sm:mt-4 sm:space-y-3">
+      <h3 className="text-lg">{title}</h3>
+      <ul className="mt-4 space-y-3">
         {gaps.map((g) => (
           <li key={g.id}>
             <Link
               href={`/champions/${g.slug}`}
-              className="group relative isolate flex h-[5.25rem] items-center overflow-hidden rounded-xl bg-white text-gray-900 ring-1 ring-inset ring-gray-200 transition-shadow duration-300 hover:ring-gray-400 dark:bg-[#0e1210] dark:text-white dark:ring-white/10 dark:hover:ring-white/45 sm:h-24"
+              className="group relative flex h-28 items-center overflow-hidden rounded-xl bg-white text-gray-900 ring-1 ring-inset ring-gray-200 transition-shadow duration-300 hover:ring-gray-400 dark:bg-[#0e1210] dark:text-white dark:ring-white/10 dark:hover:ring-white/45"
             >
-              <span aria-hidden className="absolute inset-y-0 left-0 -z-10 w-[34%] [clip-path:polygon(0_0,100%_0,calc(100%-1.25rem)_100%,0_100%)] max-[350px]:w-[28%] xl:w-[29%]">
+              <span aria-hidden className="relative h-full w-[22%] shrink-0 [clip-path:polygon(0_0,100%_0,calc(100%-1.25rem)_100%,0_100%)]">
                 <SplashArt id={g.id} sizes="560px" className="object-[50%_16%]" />
               </span>
-              <span className="ml-[37%] flex flex-1 flex-col gap-1.5 pr-3 max-[350px]:ml-[31%] sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pr-5 lg:max-xl:flex-col lg:max-xl:items-start lg:max-xl:gap-2 xl:ml-[31%]">
-                <span className="whitespace-nowrap font-display text-base font-semibold leading-tight tracking-tight sm:text-lg">{g.name}</span>
-                <span className="flex gap-3 max-[350px]:gap-2.5">
-                  <Verdict who="Pros" tier={g.pro} why={`${g.drafted.toFixed(0)}% of drafts`} look={pro ? "bg-[#F2C14E] text-[#2b1c00]" : "text-[#8a5a05] ring-1 ring-inset ring-[#c98a14]/70 dark:text-[#f2c14e] dark:ring-[#f2c14e]/55"} />
-                  <Verdict who="Solo queue" tier={g.soloq} why={`${g.wins.toFixed(1)}% wins`} look={pro ? "text-gray-900 ring-1 ring-inset ring-gray-400 dark:text-white dark:ring-white/45" : "bg-gray-900 text-white dark:bg-white dark:text-[#0b100d]"} />
-                </span>
+              <span className="min-w-0 flex-1 truncate pl-3 font-display text-lg font-semibold leading-tight tracking-tight">{g.name}</span>
+              <span className="flex h-full shrink-0 items-center gap-3 pr-4 xl:pr-5">
+                <Side who="Pros" why={`${g.drafted.toFixed(0)}% of drafts`} className="text-right xl:w-[4.75rem]" />
+                <Slope from={g.pro} to={g.soloq} />
+                <Side who="Solo queue" why={`${g.wins.toFixed(1)}% wins`} className="w-[4.75rem]" />
               </span>
             </Link>
           </li>

@@ -19,7 +19,7 @@ export default function PlayersPage() {
           <h1 className="page-title">
             Player <Gold>lookup</Gold>
           </h1>
-          <p className="mt-3 max-w-md leading-relaxed text-gray-600">
+          <p className="mt-3 max-w-md leading-relaxed text-gray-600 sm:mt-4">
             Go back over a jungler&apos;s ranked games: what went well, what didn&apos;t, and what to do next time.
           </p>
           <p className="mt-8 max-w-md rounded-2xl border-2 border-dashed border-gray-300 px-5 py-4 leading-relaxed text-gray-600">

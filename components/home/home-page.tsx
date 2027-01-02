@@ -114,7 +114,7 @@ export default function HomePage({ hero }: { hero: React.ReactNode }) {
               </Link>
             </Head>
             <div className="grid gap-x-6 gap-y-5 sm:gap-y-8 lg:grid-cols-2">
-              <TierGap title="Pros rate them higher" gaps={pros} pro />
+              <TierGap title="Pros rate them higher" gaps={pros} />
               <TierGap title="Solo queue rates them higher" gaps={solo} />
             </div>
             <p className="mt-4 text-xs text-gray-500 max-sm:hidden">

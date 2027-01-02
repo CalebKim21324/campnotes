@@ -74,7 +74,7 @@ export default async function GuidePage({ params }: Props) {
           </p>
         )}
 
-        <div className="md:mt-14 md:grid md:grid-cols-[200px_minmax(0,1fr)] md:gap-16">
+        <div className="md:mt-14 md:grid md:grid-cols-[200px_minmax(0,1fr)] md:gap-16 lg:gap-24">
           <ChapterNav chapters={guide.chapters.map(({ id, title }) => ({ id, title }))} />
           <div className="max-w-2xl divide-y max-md:mt-7">
             {guide.chapters.map((ch) => (

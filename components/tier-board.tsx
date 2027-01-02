@@ -215,8 +215,8 @@ function Leaders({ slice, decimals }: { slice: BoardSlice; decimals: number }) {
             <span className="min-w-0 flex-1">
               <span className="block">
                 <span className="block truncate text-[11px] leading-tight text-gray-500 sm:text-[13px]">
-                  <span className="max-sm:hidden">{what}</span>
-                  <span className="sm:hidden">{short}</span>
+                  <span className="max-xl:hidden">{what}</span>
+                  <span className="xl:hidden">{short}</span>
                 </span>
                 <span className="mt-1 block truncate font-medium leading-tight text-gray-900 underline-offset-4 group-hover:underline max-sm:sr-only">{c.name}</span>
               </span>

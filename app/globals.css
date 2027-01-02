@@ -121,7 +121,7 @@ body {
   width: 100vw;
   margin-inline: calc(50% - 50vw);
 }
-/* Inside it, the homepage's own width: wider than the reading pages, since it's pictures more than text. */
+/* Inside it, the site's one width: the same as <main>, the menu bar and the footer, so every page starts on the same line. */
 .wide {
   @apply mx-auto w-full max-w-[76rem] px-[var(--side)];
 }
